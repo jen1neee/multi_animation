@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Model Viewer Animation Controls</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Load model-viewer -->
+  <script type="module"
+    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    model-viewer {
+      width: 100vw;
+      height: 100vh;
+      background-color: #f0f0f0;
+    }
+
+    .controls {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(255,255,255,0.95);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .controls button {
+      display: block;
+      margin: 6px 0;
+      padding: 8px 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <model-viewer
+    id="gear"
+    src="compressed.glb"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    shadow-intensity="1">
+  </model-viewer>
+
+  <!-- Animation Controls -->
+  <div class="controls">
+    <strong>Animations:</strong>
+
+    <button id="btn1">Play ArmatureAction</button>
+    <button id="btn2">Play ArmatureAction.001</button>
+    <button id="btn3">Play ArmatureAction.002</button>
+    <button id="pauseBtn">Pause</button>
+  </div>
+
+  <script>
+    const gear = document.getElementById("gear");
+
+    // Ensure animation does NOT auto-play on load
+    gear.addEventListener("load", () => {
+      gear.pause();
+      gear.currentTime = 0;
+      console.log("Available animations:", gear.availableAnimations);
+    });
+
+    document.getElementById("btn1").addEventListener("click", () => {
+      gear.pause();
+      gear.animationName = "ArmatureAction";
+      gear.currentTime = 0;
+      gear.play();
+    });
+
+    document.getElementById("btn2").addEventListener("click", () => {
+      gear.pause();
+      gear.animationName = "ArmatureAction.001";
+      gear.currentTime = 0;
+      gear.play();
+    });
+
+    document.getElementById("btn3").addEventListener("click", () => {
+      gear.pause();
+      gear.animationName = "ArmatureAction.002";
+      gear.currentTime = 0;
+      gear.play();
+    });
+
+    document.getElementById("pauseBtn").addEventListener("click", () => {
+      gear.pause();
+    });
+  </script>
+
+</body>
+</html>
